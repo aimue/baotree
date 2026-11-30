@@ -118,6 +118,17 @@ test('旧图片迟到的 load/error 不覆盖新选择，包括再次使用相�
   assert.equal(page.data.avatarError, '');
 });
 
+test('有效图片完成加载后清除加载期间无效回调留下的提示', () => {
+  const page = createPage();
+  choose(page, 'wxfile://tmp_loading.jpg');
+  page.onChooseAvatar({ detail: {} });
+  assert.match(page.data.avatarError, /未收到有效头像/);
+  page.onAvatarLoad(imageEvent(page));
+  assert.equal(page.data.avatarUrl, 'wxfile://tmp_loading.jpg');
+  assert.equal(page.data.avatarLoading, false);
+  assert.equal(page.data.avatarError, '');
+});
+
 test('缺图片事件或错误版本不抛错也不修改状态', () => {
   const page = createPage();
   choose(page, 'wxfile://tmp_valid.jpg');

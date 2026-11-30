@@ -62,6 +62,9 @@
 }
 
 .avatar-button {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
   margin-top: var(--space-medium);
   padding: var(--space-small) var(--space-medium);
   border: var(--border-width) solid var(--color-border);

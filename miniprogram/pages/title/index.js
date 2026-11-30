@@ -35,7 +35,7 @@ Page({
 
   onAvatarLoad(event) {
     if (!this.isCurrentAvatar(event)) return;
-    this.setData({ avatarLoading: false });
+    this.setData({ avatarLoading: false, avatarError: '' });
   },
 
   onAvatarError(event) {
