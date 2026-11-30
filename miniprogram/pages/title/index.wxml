@@ -20,4 +20,32 @@
       <text wx:else class="preview-title">{{title}}</text>
     </view>
   </view>
+  <view class="preview-section">
+    <text class="field-label">头像本地预览</text>
+    <view class="preview-surface">
+      <image
+        wx:for="{{avatarUrl ? [avatarRevision] : []}}"
+        wx:key="*this"
+        class="avatar-image"
+        src="{{avatarUrl}}"
+        mode="aspectFill"
+        data-revision="{{item}}"
+        bindload="onAvatarLoad"
+        binderror="onAvatarError"
+      />
+      <text wx:if="{{!avatarUrl}}" class="note">尚未选择头像。</text>
+      <text wx:if="{{avatarLoading}}" class="note avatar-message">头像加载中。</text>
+      <text wx:if="{{avatarError}}" class="note avatar-message">{{avatarError}}</text>
+    </view>
+    <button
+      wx:if="{{avatarSupported}}"
+      id="choose-avatar"
+      class="avatar-button"
+      open-type="chooseAvatar"
+      bind:chooseavatar="onChooseAvatar"
+    >{{avatarUrl ? '重新选择头像' : '选择头像'}}</button>
+    <text wx:else class="note avatar-message">头像选择需要微信基础库 2.21.2 或以上，请升级微信后重试。</text>
+    <text class="note avatar-message">头像仅在当前页面预览，不会保存或上传。选择头像不等于登录。</text>
+    <text class="note avatar-message">取消选择、拒绝隐私授权或未收到头像时，当前预览保持不变。可再次点击选择。</text>
+  </view>
 </view>
