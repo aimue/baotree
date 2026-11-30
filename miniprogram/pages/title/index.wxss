@@ -53,3 +53,31 @@
   word-wrap: break-word;
   overflow-wrap: anywhere;
 }
+
+.avatar-image {
+  display: block;
+  width: var(--preview-min-height);
+  height: var(--preview-min-height);
+  border-radius: var(--radius);
+}
+
+.avatar-button {
+  margin-top: var(--space-medium);
+  padding: var(--space-small) var(--space-medium);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-body);
+  line-height: var(--line-body);
+  font-weight: var(--weight-label);
+}
+
+.avatar-button::after {
+  border: none;
+}
+
+.avatar-message {
+  display: block;
+  margin-top: var(--space-small);
+}
